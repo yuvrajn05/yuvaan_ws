@@ -1,0 +1,30 @@
+# Secrets
+.env
+!.env.example
+
+# catkin build outputs
+build/
+devel/
+install/
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime logs
+*.log
+
+# Editors / OS
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Archives (use git history instead)
+*.zip
