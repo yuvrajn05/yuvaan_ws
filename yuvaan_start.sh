@@ -26,6 +26,14 @@ fi
 echo -e "${YELLOW}Workspace: $WS_DIR${NC}"
 echo ""
 
+# Load secrets (e.g. JETSON_PASSWORD) from a git-ignored .env, if present
+if [ -f "$WS_DIR/.env" ]; then
+    set -a
+    # shellcheck disable=SC1091
+    . "$WS_DIR/.env"
+    set +a
+fi
+
 # Check if config exists
 CONFIG_FILE="$WS_DIR/config/yuvaan_config.yaml"
 if [ ! -f "$CONFIG_FILE" ]; then

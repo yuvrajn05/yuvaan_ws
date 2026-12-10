@@ -6,7 +6,7 @@
 network:
   jetson_ip: "192.168.2.101"
   jetson_user: "jetson"
-  jetson_password: "jetson"  # Will use SSH keys if available
+  # Password: set JETSON_PASSWORD in .env (only used once, to install SSH keys)
   jetson_workspace: "/home/jetson/yuvaan_ws"  # Remote workspace path for ROS sourcing
   ping_interval: 5  # seconds
   ping_timeout: 2  # seconds

@@ -55,8 +55,10 @@ sudo apt install -y sshpass
    network:
      jetson_ip: "192.168.2.101"
      jetson_user: "jetson"
-     jetson_password: "jetson"
    ```
+   The Jetson password is not stored in the config. Put it in `.env`
+   (copy `.env.example`) as `JETSON_PASSWORD`; it is only used once to
+   install SSH keys.
 
 3. Make scripts executable (already done):
    ```bash

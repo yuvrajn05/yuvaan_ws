@@ -59,7 +59,10 @@ class YuvaanSystemManager:
             self.ssh_manager = SSHManager(
                 host=self.config['network']['jetson_ip'],
                 user=self.config['network']['jetson_user'],
-                password=self.config['network']['jetson_password']
+                # Password is only needed once, to install the SSH key.
+                # It comes from the JETSON_PASSWORD env var (see .env.example).
+                password=os.environ.get('JETSON_PASSWORD')
+                or self.config['network'].get('jetson_password'),
             )
             # Set workspace path for ROS environment sourcing
             if 'jetson_workspace' in self.config['network']:
