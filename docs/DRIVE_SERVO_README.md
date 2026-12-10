@@ -5,10 +5,10 @@ Complete control system combining differential drive with 360° continuous rotat
 ## 📁 Files Created
 
 ### Core Implementation
-1. **[drive_servo_control.py](file:///home/neem/yuvaan_ws/src/yuvaan_controller/script/drive_servo_control.py)** - Unified ROS node
-2. **[drive_servo_controller.ino](file:///home/neem/yuvaan_ws/drive_servo_controller/drive_servo_controller.ino)** - Unified Arduino sketch
-3. **[drive_servo.msg](file:///home/neem/yuvaan_ws/src/yuvaan_controller/msg/drive_servo.msg)** - Custom message definition
-4. **[drive_servo.launch](file:///home/neem/yuvaan_ws/src/yuvaan_controller/launch/drive_servo.launch)** - Launch file
+1. **[drive_servo_control.py](../src/yuvaan_controller/script/drive_servo_control.py)** - Unified ROS node
+2. **[drive_servo_controller.ino](../arduino/drive_servo_controller/drive_servo_controller.ino)** - Unified Arduino sketch
+3. **[drive_servo.msg](../src/yuvaan_controller/msg/drive_servo.msg)** - Custom message definition
+4. **[drive_servo.launch](../src/yuvaan_controller/launch/drive_servo.launch)** - Launch file
 
 ## 🎮 Complete Control Scheme
 

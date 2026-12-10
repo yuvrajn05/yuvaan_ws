@@ -40,7 +40,7 @@ cp -r /home/neem/yuvaan_ws/ros_lib ~/Arduino/libraries/
 
 ### Step 4: Upload Arduino Code
 1. Open Arduino IDE
-2. File → Open → `/home/neem/yuvaan_ws/drive_servo_controller/drive_servo_controller.ino`
+2. File → Open → `~/yuvaan_ws/arduino/drive_servo_controller/drive_servo_controller.ino`
 3. Install required libraries:
    - **CytronMotorDriver** (from Library Manager)
 4. Verify the sketch compiles (check for `#include <yuvaan_controller/drive_servo.h>`)

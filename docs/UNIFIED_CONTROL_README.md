@@ -74,10 +74,10 @@ roslaunch yuvaan_controller unified.launch
 
 | File | Description |
 |------|-------------|
-| [unified_control.msg](file:///home/neem/yuvaan_ws/src/yuvaan_controller/msg/unified_control.msg) | Message (6 fields) |
-| [unified_control.py](file:///home/neem/yuvaan_ws/src/yuvaan_controller/script/unified_control.py) | ROS node |
-| [unified_controller.ino](file:///home/neem/yuvaan_ws/unified_controller/unified_controller.ino) | Arduino sketch |
-| [unified.launch](file:///home/neem/yuvaan_ws/src/yuvaan_controller/launch/unified.launch) | Launch file |
+| [unified_control.msg](../src/yuvaan_controller/msg/unified_control.msg) | Message (6 fields) |
+| [unified_control.py](../src/yuvaan_controller/script/unified_control.py) | ROS node |
+| [unified_controller.ino](../arduino/unified_controller/unified_controller.ino) | Arduino sketch |
+| [unified.launch](../src/yuvaan_controller/launch/unified.launch) | Launch file |
 
 ## ⚙️ Configuration
 

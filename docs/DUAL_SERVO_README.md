@@ -4,10 +4,10 @@ Control 2 independent 360° continuous rotation servos using the **right analog 
 
 ## 📁 Files Created
 
-1. **[dual_servo.msg](file:///home/neem/yuvaan_ws/src/yuvaan_controller/msg/dual_servo.msg)** - Custom message definition
-2. **[dual_servo_control.py](file:///home/neem/yuvaan_ws/src/yuvaan_controller/script/dual_servo_control.py)** - ROS node
-3. **[dual_servo_controller.ino](file:///home/neem/yuvaan_ws/dual_servo_controller/dual_servo_controller.ino)** - Arduino sketch
-4. **[dual_servo.launch](file:///home/neem/yuvaan_ws/src/yuvaan_controller/launch/dual_servo.launch)** - Launch file
+1. **[dual_servo.msg](../src/yuvaan_controller/msg/dual_servo.msg)** - Custom message definition
+2. **[dual_servo_control.py](../src/yuvaan_controller/script/dual_servo_control.py)** - ROS node
+3. **[dual_servo_controller.ino](../arduino/dual_servo_controller/dual_servo_controller.ino)** - Arduino sketch
+4. **[dual_servo.launch](../src/yuvaan_controller/launch/dual_servo.launch)** - Launch file
 
 ## 🎮 Controls
 

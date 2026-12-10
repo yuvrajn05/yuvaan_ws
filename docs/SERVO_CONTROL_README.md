@@ -5,7 +5,7 @@ Control your Robokits RKI 1201 **360-degree continuous rotation servo** using a 
 ## 📁 Files Created
 
 1. **ROS Node**: `script/servo_control.py` - Python node that reads joystick and publishes servo speed commands
-2. **Arduino Sketch**: `servo_controller/servo_controller.ino` - Arduino code for continuous servo control
+2. **Arduino Sketch**: `arduino/servo_controller/servo_controller.ino` - Arduino code for continuous servo control
 3. **Launch File**: `launch/servo_joy.launch` - Easy one-command startup
 
 ## 🎮 Controls
