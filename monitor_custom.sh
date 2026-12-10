@@ -29,7 +29,7 @@ selected=()
 
 for i in "${!components[@]}"; do
     IFS=':' read -r name desc <<< "${components[$i]}"
-    read -p "$(($i + 1)). $desc [$name] (y/N): " choice
+    read -r -p "$((i + 1)). $desc [$name] (y/N): " choice
     if [[ "$choice" =~ ^[Yy]$ ]]; then
         selected+=("$name")
     fi

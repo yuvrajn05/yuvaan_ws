@@ -87,6 +87,6 @@ echo "  'tmux attach -t $SESSION_NAME' - Reattach to session"
 echo "  'tmux kill-session -t $SESSION_NAME' - Close all panes"
 echo ""
 echo "Press Enter to attach..."
-read
+read -r
 
 tmux attach-session -t $SESSION_NAME

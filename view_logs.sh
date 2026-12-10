@@ -47,7 +47,7 @@ echo ""
 echo "Options:"
 echo "  0. View all logs merged"
 echo ""
-read -p "Enter choice (or press Enter for all): " choice
+read -r -p "Enter choice (or press Enter for all): " choice
 
 # Default to all if empty
 if [ -z "$choice" ]; then

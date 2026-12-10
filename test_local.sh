@@ -10,7 +10,7 @@ echo "All components will run on this laptop (no Jetson needed)."
 echo ""
 
 WS_DIR="/home/neem/yuvaan_ws"
-cd "$WS_DIR"
+cd "$WS_DIR" || exit 1
 
 echo "Step 1: Checking system status..."
 echo "-----------------------------------"

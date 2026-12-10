@@ -5,7 +5,7 @@ target_ip="192.168.2.100"  # Replace with the IP address you want to monitor
 count=0
 
 # Listen for ICMP packets from the specific IP
-roscore & sudo tcpdump -l -i any icmp and src $target_ip | while read -r line; do
+roscore & sudo tcpdump -l -i any icmp and src $target_ip | while read -r _; do
     ((count++))  # Increment count for each ICMP packet from target_ip
 
     # Check if we've received 5 packets from target_ip

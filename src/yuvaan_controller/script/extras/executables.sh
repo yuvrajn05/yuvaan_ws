@@ -1,6 +1,6 @@
 #!/bin/bash
 
-cd yuvaan_ws/src/yuvaan_controller/script
+cd yuvaan_ws/src/yuvaan_controller/script || exit 1
 #rosrun rosserial_python serial_node.py /dev/ttyACM0 & 
 rosrun yuvaan_controller controller.py &
 roslaunch rosbridge_server rosbridge_websocket.launch & 

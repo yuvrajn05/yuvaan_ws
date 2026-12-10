@@ -7,7 +7,7 @@ echo "=========================================="
 echo ""
 
 WS_DIR="/home/neem/yuvaan_ws"
-cd "$WS_DIR"
+cd "$WS_DIR" || exit 1
 
 echo "📋 Test Plan:"
 echo "  1. Verify Jetson connectivity"

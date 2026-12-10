@@ -10,6 +10,7 @@ echo ""
 echo "🕹️  Joystick:"
 if [ -e /dev/input/js0 ]; then
     echo "   ✅ /dev/input/js0 - Found"
+    # shellcheck disable=SC2012  # ls is used to print permissions, not to list files
     ls -la /dev/input/js0 | awk '{print "      Permissions: " $1 " " $3 ":" $4}'
 else
     echo "   ❌ /dev/input/js0 - Not found"
@@ -21,13 +22,14 @@ echo "🔌 Serial Devices:"
 if ls /dev/ttyUSB* >/dev/null 2>&1; then
     for device in /dev/ttyUSB*; do
         echo "   ✅ $device - Found"
-        ls -la $device | awk '{print "      Permissions: " $1 " " $3 ":" $4}'
+        # shellcheck disable=SC2012  # ls is used to print permissions
+        ls -la "$device" | awk '{print "      Permissions: " $1 " " $3 ":" $4}'
         
         # Try to identify device
         if command -v udevadm &> /dev/null; then
-            vendor=$(udevadm info -q property -n $device | grep ID_VENDOR_ID | cut -d'=' -f2)
-            model=$(udevadm info -q property -n $device | grep ID_MODEL_ID | cut -d'=' -f2)
-            if [ ! -z "$vendor" ]; then
+            vendor=$(udevadm info -q property -n "$device" | grep ID_VENDOR_ID | cut -d'=' -f2)
+            model=$(udevadm info -q property -n "$device" | grep ID_MODEL_ID | cut -d'=' -f2)
+            if [ -n "$vendor" ]; then
                 echo "      Device info: Vendor=$vendor, Model=$model"
             fi
         fi
@@ -51,7 +53,7 @@ echo ""
 
 # Check ROS
 echo "🤖 ROS Environment:"
-if [ ! -z "$ROS_DISTRO" ]; then
+if [ -n "$ROS_DISTRO" ]; then
     echo "   ✅ ROS_DISTRO = $ROS_DISTRO"
     echo "   ✅ ROS_MASTER_URI = $ROS_MASTER_URI"
 else
@@ -62,7 +64,6 @@ echo ""
 
 # Suggest which group to use
 echo "📋 Recommended Group:"
-has_js=$([ -e /dev/input/js0 ] && echo "yes" || echo "no")
 has_usb0=$([ -e /dev/ttyUSB0 ] && echo "yes" || echo "no")
 has_usb1=$([ -e /dev/ttyUSB1 ] && echo "yes" || echo "no")
 
