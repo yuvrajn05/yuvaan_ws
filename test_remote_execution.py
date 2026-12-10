@@ -2,9 +2,11 @@
 """
 Quick test script to verify remote execution works
 """
+
 import sys
 import time
-sys.path.append('/home/neem/yuvaan_ws/src/yuvaan_controller/script')
+
+sys.path.append("/home/neem/yuvaan_ws/src/yuvaan_controller/script")
 
 from ssh_utils import SSHManager
 
@@ -14,11 +16,7 @@ print("=" * 50)
 print()
 
 # Initialize SSH manager
-ssh = SSHManager(
-    host="192.168.2.101",
-    user="jetson",
-    password="jetson"
-)
+ssh = SSHManager(host="192.168.2.101", user="jetson", password="jetson")
 ssh.workspace_path = "/home/jetson/yuvaan_ws"  # Set workspace path for ROS sourcing
 
 print("Test 1: Verify ROS environment sourcing")
@@ -78,7 +76,7 @@ print("-" * 50)
 returncode, stdout, stderr = ssh.execute_command("rostopic list")
 if returncode == 0:
     print(f"✅ ROS topics available:")
-    for line in stdout.strip().split('\n'):
+    for line in stdout.strip().split("\n"):
         print(f"   - {line}")
 else:
     print(f"❌ Failed to list topics")

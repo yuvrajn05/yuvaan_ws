@@ -10,10 +10,10 @@ current_mode_index = 0
 modes = [1, 2, 3, 4]
 
 yaw_mode_index = 0
-yaw_modes = [30,60,80]
+yaw_modes = [30, 60, 80]
 
 roll_mode_index = 0
-roll_modes = [30,60,80]
+roll_modes = [30, 60, 80]
 
 
 def joy_callback(msg):
@@ -63,7 +63,6 @@ def joy_callback(msg):
 
     roll_mode = roll_modes[roll_mode_index]
 
-
     if mode == 1:
         vel_linear_x = int(97 * (RT - LT) / 2)
         vel_angular_z = int(97 * L_Analog_X)
@@ -88,7 +87,6 @@ def joy_callback(msg):
     elif mode == 4:
         vel_linear_x = int(255 * (RT - LT) / 2)
         vel_angular_z = int(255 * L_Analog_X)
-
 
         # DRILL = int(255 * (RB - LB))
         # ACTUATOR = int(255 * D_Y)
@@ -117,8 +115,9 @@ def joy_callback(msg):
     # Publish motor control command
     motor_command_pub.publish(motorspeed)
 
-if __name__ == '__main__':
-    rospy.init_node('motor_control_node')
-    joy_sub = rospy.Subscriber('joy', Joy, joy_callback)
-    motor_command_pub = rospy.Publisher('motor_command', yuvaan, queue_size=10)
+
+if __name__ == "__main__":
+    rospy.init_node("motor_control_node")
+    joy_sub = rospy.Subscriber("joy", Joy, joy_callback)
+    motor_command_pub = rospy.Publisher("motor_command", yuvaan, queue_size=10)
     rospy.spin()

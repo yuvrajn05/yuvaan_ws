@@ -12,62 +12,97 @@ VIDEO_DEVICE_PATHS = {
     "video4": "/dev/video4",
     "video5": "/dev/video5",
     "video6": "/dev/video6",
-    "video7": "/dev/video8"
+    "video7": "/dev/video8",
 }
+
 
 def generate_video(device_path):
     """Stream video from the specified device."""
     cap = cv2.VideoCapture(device_path)
-    
+
     if not cap.isOpened():
         raise RuntimeError(f"Unable to open video device {device_path}")
-    
+
     while True:
         ret, frame = cap.read()
         if not ret:
             break
-        
-        _, buffer = cv2.imencode('.jpg', frame)
+
+        _, buffer = cv2.imencode(".jpg", frame)
         frame_data = buffer.tobytes()
-        
-        yield (b'--frame\r\n'
-               b'Content-Type: image/jpeg\r\n\r\n' + frame_data + b'\r\n')
-    
+
+        yield (
+            b"--frame\r\n" b"Content-Type: image/jpeg\r\n\r\n" + frame_data + b"\r\n"
+        )
+
     cap.release()
 
-@app.route('/video0')
+
+@app.route("/video0")
 def stream_video0():
-    return Response(generate_video(VIDEO_DEVICE_PATHS["video0"]), content_type='multipart/x-mixed-replace; boundary=frame')
+    return Response(
+        generate_video(VIDEO_DEVICE_PATHS["video0"]),
+        content_type="multipart/x-mixed-replace; boundary=frame",
+    )
 
-@app.route('/video1')
+
+@app.route("/video1")
 def stream_video1():
-    return Response(generate_video(VIDEO_DEVICE_PATHS["video1"]), content_type='multipart/x-mixed-replace; boundary=frame')
+    return Response(
+        generate_video(VIDEO_DEVICE_PATHS["video1"]),
+        content_type="multipart/x-mixed-replace; boundary=frame",
+    )
 
-@app.route('/video2')
+
+@app.route("/video2")
 def stream_video2():
-    return Response(generate_video(VIDEO_DEVICE_PATHS["video2"]), content_type='multipart/x-mixed-replace; boundary=frame')
+    return Response(
+        generate_video(VIDEO_DEVICE_PATHS["video2"]),
+        content_type="multipart/x-mixed-replace; boundary=frame",
+    )
 
-@app.route('/video3')
+
+@app.route("/video3")
 def stream_video3():
-    return Response(generate_video(VIDEO_DEVICE_PATHS["video3"]), content_type='multipart/x-mixed-replace; boundary=frame')
+    return Response(
+        generate_video(VIDEO_DEVICE_PATHS["video3"]),
+        content_type="multipart/x-mixed-replace; boundary=frame",
+    )
 
-@app.route('/video4')
+
+@app.route("/video4")
 def stream_video4():
-    return Response(generate_video(VIDEO_DEVICE_PATHS["video4"]), content_type='multipart/x-mixed-replace; boundary=frame')
+    return Response(
+        generate_video(VIDEO_DEVICE_PATHS["video4"]),
+        content_type="multipart/x-mixed-replace; boundary=frame",
+    )
 
-@app.route('/video5')
+
+@app.route("/video5")
 def stream_video5():
-    return Response(generate_video(VIDEO_DEVICE_PATHS["video5"]), content_type='multipart/x-mixed-replace; boundary=frame')
+    return Response(
+        generate_video(VIDEO_DEVICE_PATHS["video5"]),
+        content_type="multipart/x-mixed-replace; boundary=frame",
+    )
 
-@app.route('/video6')
+
+@app.route("/video6")
 def stream_video6():
-    return Response(generate_video(VIDEO_DEVICE_PATHS["video6"]), content_type='multipart/x-mixed-replace; boundary=frame')
+    return Response(
+        generate_video(VIDEO_DEVICE_PATHS["video6"]),
+        content_type="multipart/x-mixed-replace; boundary=frame",
+    )
 
-@app.route('/video7')
+
+@app.route("/video7")
 def stream_video7():
-    return Response(generate_video(VIDEO_DEVICE_PATHS["video7"]), content_type='multipart/x-mixed-replace; boundary=frame')
+    return Response(
+        generate_video(VIDEO_DEVICE_PATHS["video7"]),
+        content_type="multipart/x-mixed-replace; boundary=frame",
+    )
 
-@app.route('/')
+
+@app.route("/")
 def index():
     """Render an HTML page displaying all camera streams in a grid."""
     html_template = """
@@ -120,16 +155,18 @@ def index():
     """
     return render_template_string(html_template)
 
-@app.route('/data', methods=['GET', 'POST'])
+
+@app.route("/data", methods=["GET", "POST"])
 def data():
     """Return data in JSON format or process incoming data."""
-    if request.method == 'GET':
+    if request.method == "GET":
         return jsonify({"message": "This is some data!"})
-    elif request.method == 'POST':
+    elif request.method == "POST":
         received_data = request.get_json()
         return jsonify({"received": received_data}), 201
 
-@app.route('/cmd', methods=['POST'])
+
+@app.route("/cmd", methods=["POST"])
 def cmd():
     """Receive and execute a command."""
     data = request.get_json()
@@ -138,6 +175,7 @@ def cmd():
         return jsonify({"error": "No command provided"}), 400
 
     return jsonify({"message": f"Command '{command}' received and processed"}), 200
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
