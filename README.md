@@ -1,5 +1,7 @@
 # Yuvaan Rover Workspace
 
+[![ShellCheck](https://github.com/yuvrajn05/yuvaan_ws/actions/workflows/shellcheck.yml/badge.svg)](https://github.com/yuvrajn05/yuvaan_ws/actions/workflows/shellcheck.yml)
+
 ROS 1 (Noetic) catkin workspace and **operations manager** for *Yuvaan*, the rover built by the Robotics Club, IIT Guwahati, for the International Rover Challenge.
 
 The system manager is an interactive CLI (Python, Bash, tmux, SSH). It starts the rover's ROS components on a remote NVIDIA Jetson (or locally for testing) in **staged groups**, checks their health, and lets you monitor, restart and roll back while the rover runs.
