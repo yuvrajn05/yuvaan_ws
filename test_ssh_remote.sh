@@ -6,7 +6,7 @@ echo "  Yuvaan SSH Remote Mode Test"
 echo "=========================================="
 echo ""
 
-WS_DIR="/home/neem/yuvaan_ws"
+WS_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$WS_DIR" || exit 1
 
 echo "📋 Test Plan:"

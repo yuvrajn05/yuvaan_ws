@@ -3,10 +3,15 @@
 Quick test script to verify remote execution works
 """
 
+import os
 import sys
 import time
 
-sys.path.append("/home/neem/yuvaan_ws/src/yuvaan_controller/script")
+sys.path.append(
+    os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "src/yuvaan_controller/script"
+    )
+)
 
 from ssh_utils import SSHManager
 
@@ -16,7 +21,10 @@ print("=" * 50)
 print()
 
 # Initialize SSH manager
-ssh = SSHManager(host="192.168.2.101", user="jetson", password="jetson")
+# Password only from the env (see .env.example); without it SSH uses key login
+ssh = SSHManager(
+    host="192.168.2.101", user="jetson", password=os.environ.get("JETSON_PASSWORD")
+)
 ssh.workspace_path = "/home/jetson/yuvaan_ws"  # Set workspace path for ROS sourcing
 
 print("Test 1: Verify ROS environment sourcing")

@@ -9,7 +9,7 @@ echo "This script demonstrates the system manager in local mode."
 echo "All components will run on this laptop (no Jetson needed)."
 echo ""
 
-WS_DIR="/home/neem/yuvaan_ws"
+WS_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$WS_DIR" || exit 1
 
 echo "Step 1: Checking system status..."

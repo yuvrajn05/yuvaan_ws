@@ -3,11 +3,16 @@
 End-to-end test for remote component startup and detection
 """
 
+import os
 import sys
 import time
 import subprocess
 
-sys.path.append("/home/neem/yuvaan_ws/src/yuvaan_controller/script")
+sys.path.append(
+    os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "src/yuvaan_controller/script"
+    )
+)
 
 from ssh_utils import SSHManager
 from process_manager import ProcessManager, ManagedProcess
@@ -19,7 +24,8 @@ print("=" * 60)
 print()
 
 # Setup
-ssh = SSHManager("192.168.2.101", "jetson", "jetson")
+# Password only from the env (see .env.example); without it SSH uses key login
+ssh = SSHManager("192.168.2.101", "jetson", os.environ.get("JETSON_PASSWORD"))
 ssh.workspace_path = "/home/jetson/yuvaan_ws"
 log_dir = Path("/tmp/test_logs")
 log_dir.mkdir(exist_ok=True)
