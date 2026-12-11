@@ -18,8 +18,8 @@ roslaunch yuvaan_controller yuvaan_system.launch group:=no_hardware
 ## 📚 Documentation
 
 - **[QUICK_REFERENCE.md](QUICK_REFERENCE.md)** - Commands and common tasks
-- **[docs/SYSTEM_MANAGER_README.md](docs/SYSTEM_MANAGER_README.md)** - Complete user guide
-- **[config/yuvaan_config.yaml](config/yuvaan_config.yaml)** - Configuration reference
+- **[docs/SYSTEM_MANAGER_README.md](SYSTEM_MANAGER_README.md)** - Complete user guide
+- **[config/yuvaan_config.yaml](../config/yuvaan_config.yaml)** - Configuration reference
 
 ## ✨ Features
 

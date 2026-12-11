@@ -21,7 +21,7 @@ Three ways to monitor your robot components in real-time!
 - Progressive component startup
 - Debugging specific components
 
-📖 [Full Guide](docs/AUTO_MONITORING.md)
+📖 [Full Guide](AUTO_MONITORING.md)
 
 ---
 
@@ -111,4 +111,4 @@ Three ways to monitor your robot components in real-time!
 ./yuvaan_start.sh --local --monitor
 ```
 
-See [docs/AUTO_MONITORING.md](docs/AUTO_MONITORING.md) for complete guide!
+See [docs/AUTO_MONITORING.md](AUTO_MONITORING.md) for complete guide!
